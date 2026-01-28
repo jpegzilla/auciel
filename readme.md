@@ -72,6 +72,24 @@ here are the available values for `REGION` in `constants.rb` / the `BDO_AP_REGIO
 `tw`                      | `trade.tw.playblackdesert.com`
 `sa`                      | `blackdesert-tradeweb.playredfox.com`
 
+## setting your cookies
+
+**important:** you'll need to provide your own `requestVerificationToken`s. these will be used to set your `COOKIE` and `RVT` values.
+
+how will you do this? first, rename `env.sample.rb` to `env.rb`.
+
+then, go to your region's version of the central market website. for me, this is `https://na-trade.naeu.playblackdesert.com/`.
+
+open the developer tools, navigate to the network tab and reload the page. you're looking for a request for `hot`, `GetWorldMarketHotList` or `GetMyWalletList`. click on the request and then the list of headers. you need the cookies from that request. then, copy the `__RequestVerificationToken` and navigate back to the console. paste in this javascript snippet:
+
+```
+`__RequestVerificationToken=${[...document.querySelectorAll("input[name='__RequestVerificationToken']")].map(e => e.value)[0]}`
+```
+
+this will locate the first input with the `__RequestVerificationToken` name attribute and output the token's name for you to copy.
+
+you should set the one from the network tab as the `COOKIE` string in `env.rb` and the one from the console should be set as the `RVT` string.
+
 ## endpoints
 
 1. [get item by id](#itemid)

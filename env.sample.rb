@@ -1,0 +1,2 @@
+ENV['COOKIE'] = ''
+ENV['RVT'] = ''
