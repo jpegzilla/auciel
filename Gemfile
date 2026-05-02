@@ -2,5 +2,5 @@
 
 source 'https://rubygems.org'
 
-gem 'tsurezure'
 gem 'httparty'
+gem 'tsurezure'
